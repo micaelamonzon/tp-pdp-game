@@ -12,7 +12,7 @@ program gd {
 	game.addVisual(pincho)
 	game.boardGround("gd.png")
 
-	game.onCollideDo(cubo, pincho) {cubo.chocar()}
+	game.onCollideDo(cubo,{cubo.chocar()})
 	
 	keyboard.space().onPressDo {cubo.iniciarSalto()}
 	game.schedule(200, {pincho.moverIzquierda()})	
