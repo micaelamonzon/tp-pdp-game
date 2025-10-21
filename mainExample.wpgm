@@ -1,20 +1,39 @@
 import wollok.game.*
+import  objetos.Pincho
+import  objetos.cubo
+import  objetos.Bloque
 
-import example.cubo
-import example.pincho
 
 program gd {
-	game.title("gd")
-	game.height(40)
-	game.width(60)
+ 	game.title("gd")
+ 	game.height(40)
+ 	game.width(60)
 
-	game.addVisual(cubo)
+ 	game.addVisual(cubo)
+ 	
+ 	game.boardGround("gd.png")
+
+	const pincho = new Pincho()
+	const bloque = new Bloque()
 	game.addVisual(pincho)
-	game.boardGround("gd.png")
+	game.addVisual(bloque)
+ 	
+ 	keyboard.space().onPressDo {cubo.iniciarSalto()}
+ 	
+ 	game.onTick(100,"Actualizar Objetos" ,{
+ 	 	pincho.actualizar()
+ 	 	cubo.actualizar()
+ 	 	bloque.actualizar()
+		console.println("Cubo Y: " + cubo.position().y() + " | Pincho Y: " + pincho.position().y())
+		
+		if (cubo.position() == pincho.position()) {
+ 	 	 	cubo.chocar()
+ 	 	}
 
-	game.onCollideDo(cubo, pincho) {cubo.chocar()}
-	
-	keyboard.space().onPressDo {cubo.iniciarSalto()}
-	game.schedule(200, {pincho.moverIzquierda()})	
+		if(bloque.ocupaPos(cubo.position())){
+			cubo.chocar()
+		}
+ 	}) 
+ 	
 	game.start()
 }
