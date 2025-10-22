@@ -5,81 +5,112 @@ object cubo {
  	var saltoRestante = 0
 
  	const sueloOriginal = 2
- 	const alturaSalto = 10
+ 	const alturaSalto = 15
  	
- 	method image() = "cubo.png"
- 	method chocar() = game.removeVisual(self)
+	const velocidadSubida = 2 
+  	const velocidadBajada = 2    
  	
- 	method enElPiso() = position.y() == sueloOriginal
-    method position() = position
-  	
-	method moverA(p) {
-		position = p
+ 	method image() = "cuadrado.png"
+  	method position() = position
+  	method enElPiso() = position.y() == sueloOriginal
+  	method moverA(p)  { position = p }
+  	method estaSaltando() = saltando
+	method chocar() = game.removeVisual(self)
+
+	method resetear(posInicial) {
+    position = posInicial
+    saltando = false
+    saltoRestante = 0
+  }
+
+	method iniciarSalto() {
+		if (!saltando && self.enElPiso()) {
+		saltando = true
+		saltoRestante = alturaSalto
+		}
 	}
 
- 	method iniciarSalto (){
- 	 	if(!saltando && self.enElPiso()){
- 	 	 	saltando = true
- 	 	 	saltoRestante = alturaSalto
- 	 	}
- 	}
 
  	method actualizar() {
 		if (saltando) {
 			if (saltoRestante > 0) {
-				self.moverA(position.up(1))
-				saltoRestante = saltoRestante - 1
+				var paso = velocidadSubida
+				if (paso > saltoRestante) { paso = saltoRestante } 
+				self.moverA(position.up(paso))
+				saltoRestante = saltoRestante - paso
 			}
 			else if (!self.enElPiso()) {
-				self.moverA(position.down(1))
+				var nuevaPos = position.down(velocidadBajada)
+				if (nuevaPos.y() < sueloOriginal) {
+          		nuevaPos = game.at(position.x(), sueloOriginal)
+          		saltando = false
+        }
+				self.moverA(nuevaPos)
 			}
 			else {
 				saltando = false
 			}
 		}
+
 		else if (!self.enElPiso()) {
-			self.moverA(position.down(1))
+      	var nuevaPos2 = position.down(velocidadBajada)
+      	if (nuevaPos2.y() < sueloOriginal) {
+        nuevaPos2 = game.at(position.x(), sueloOriginal)
+      	}
+      	self.moverA(nuevaPos2)
 		}
  	}
 }
 
 class Pincho {
  
- 	var position = game.at(40,2)
+ 	var position = game.at(80,2)
+		
+	method image()    = "triangulo3.png"
 	method position() = position
-  
-  	method moverA(p) {
-		position = p
-	}
- 	method image() = "pincho.png"
+	method moverA(p)  { position = p }
+	method destruir() = game.removeVisual(self)
 
- 	method actualizar() {
- 	 	self.moverA(position.left(1))
- 	 	if (position.x() < 0) {
- 			self.moverA(game.at(game.width(), position.y()))
- 		}
- 	}
-	method destruir()= game.removeVisual(self)
+	const property ancho = 2
+  	const property altura = 2
+	
+  	method ocupaPos(pos) {
+    const x = pos.x()
+    const y = pos.y()
+    const xb = position.x()
+    const yb = position.y()
+    const enX = x >= xb - ancho && x < xb + ancho
+    const enY = y >= yb - altura && y < yb + altura
+    return enX && enY
+  }
+
+ 	var velocidad = 2
+	method setVelocidad(v) { velocidad = v }
+
+	method actualizar() {
+  	self.moverA(position.left(velocidad))
+  	if (position.x() < 0) self.moverA(game.at(game.width(), position.y()))
+	}
 }
 
 class Bloque{
 	
-	var position = game.at(32, 2)
+	var position = game.at(120, 2)
 	const property ancho = 5
 	const property altura = 5
 
-
+	method image()    = "bloque.png"
 	method position() = position
+	method moverA(p)  { position = p }
+	method destruir() = game.removeVisual(self)
 	
-	method image() = "bloque.png"
-	
+	var velocidad = 2
+	method setVelocidad(v) { velocidad = v }
+
 	method actualizar() {
- 	 	position = position.left(1)
- 	 	if (position.x() < 0) {
- 	 	 	position = game.at(game.width(), position.y())
- 	 	}
- 	}
-	method destruir()= game.removeVisual(self)
+  	self.moverA(position.left(velocidad))
+  	if (position.x() < 0) self.moverA(game.at(game.width(), position.y()))
+	}
 
 	method ocupaPos(pos) {
 		const xPos = pos.x()

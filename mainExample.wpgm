@@ -9,17 +9,50 @@ program gd {
  	game.height(40)
  	game.width(60)
 
+	game.boardGround("gd.png")
  	game.addVisual(cubo)
  	
- 	game.boardGround("gd.png")
 
 	const pincho = new Pincho()
 	const bloque = new Bloque()
+	pincho.setVelocidad(2)
+	bloque.setVelocidad(2)
 	game.addVisual(pincho)
 	game.addVisual(bloque)
  	
+	const obstaculos = [ pincho, bloque ]
+	
+
+	const spawnCubo   = game.at(2, 2)
+  	const spawnPincho = game.at(80, 2)
+  	const spawnBloque = game.at(120, 2)
+
+	const reiniciarNivel = { 
+    cubo.resetear(spawnCubo)
+    game.addVisual(cubo)
+    pincho.moverA(spawnPincho)
+    bloque.moverA(spawnBloque)
+  }
+
  	keyboard.space().onPressDo {cubo.iniciarSalto()}
  	
+	game.onTick(40, "Actualizar Objetos", {
+    obstaculos.forEach({ o => o.actualizar() })
+    cubo.actualizar()
+
+    if (obstaculos.any({ o => o.ocupaPos(cubo.position()) })) {
+      cubo.chocar()
+      cubo.resetear(spawnCubo)
+      game.addVisual(cubo)
+      pincho.moverA(spawnPincho)
+      bloque.moverA(spawnBloque)
+    }
+  })
+
+  game.start()
+}
+
+/*
  	game.onTick(100,"Actualizar Objetos" ,{
  	 	pincho.actualizar()
  	 	cubo.actualizar()
@@ -33,7 +66,4 @@ program gd {
 		if(bloque.ocupaPos(cubo.position())){
 			cubo.chocar()
 		}
- 	}) 
- 	
-	game.start()
-}
+ 	}) */
