@@ -2,21 +2,31 @@ object cubo {
  
  	var position = game.at(2,2)
  	var saltando = false
+	var bloqueDebajo = false
  	var saltoRestante = 0
+	
 
  	const sueloOriginal = 2
  	const alturaSalto = 15
  	
-	const velocidadSubida = 2 
-  	const velocidadBajada = 2    
+	const velocidadSubida = 1 
+  	const velocidadBajada = 1    
  	
- 	method image() = "cuadrado.png"
+ 	method image() = "cubo.png"
   	method position() = position
-  	method enElPiso() = position.y() == sueloOriginal
+  	method enElPiso() = position.y() == sueloOriginal || bloqueDebajo
   	method moverA(p)  { position = p }
   	method estaSaltando() = saltando
 	method chocar() = game.removeVisual(self)
-
+	
+	method valido() {
+        bloqueDebajo = true
+    }
+    method noValido()
+    {
+        bloqueDebajo = false
+	}
+	
 	method resetear(posInicial) {
     position = posInicial
     saltando = false
@@ -66,7 +76,7 @@ class Pincho {
  
  	var position = game.at(80,2)
 		
-	method image()    = "triangulo3.png"
+	method image()    = "triangulo.png"
 	method position() = position
 	method moverA(p)  { position = p }
 	method destruir() = game.removeVisual(self)
@@ -89,7 +99,7 @@ class Pincho {
 
 	method actualizar() {
   	self.moverA(position.left(velocidad))
-  	if (position.x() < 0) self.moverA(game.at(game.width(), position.y()))
+  	if (position.x() < -4) self.moverA(game.at(game.width(), position.y()))
 	}
 }
 
@@ -109,7 +119,7 @@ class Bloque{
 
 	method actualizar() {
   	self.moverA(position.left(velocidad))
-  	if (position.x() < 0) self.moverA(game.at(game.width(), position.y()))
+  	if (position.x() < -4) self.moverA(game.at(game.width(), position.y()))
 	}
 
 	method ocupaPos(pos) {
@@ -124,4 +134,17 @@ class Bloque{
 
 		return enRangoX && enRangoY
 	}
+	method esSuperficie(pos) {
+        const xPos = pos.x()
+        const yPos = pos.y()
+
+
+        const xBloque = position.x()
+        const yBloque = position.y()
+
+
+        const enRangoX = xPos >= xBloque - ancho - 2 && xPos < xBloque + ancho + 4
+        const enSuperficieY = yPos == yBloque + altura + 2
+        return enRangoX && enSuperficieY    
+        }
 }

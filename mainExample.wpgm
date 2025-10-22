@@ -15,8 +15,8 @@ program gd {
 
 	const pincho = new Pincho()
 	const bloque = new Bloque()
-	pincho.setVelocidad(2)
-	bloque.setVelocidad(2)
+	pincho.setVelocidad(1)
+	bloque.setVelocidad(1)
 	game.addVisual(pincho)
 	game.addVisual(bloque)
  	
@@ -47,6 +47,14 @@ program gd {
       pincho.moverA(spawnPincho)
       bloque.moverA(spawnBloque)
     }
+	if(bloque.esSuperficie(cubo.position()))
+        {
+            cubo.valido()
+        }
+        else
+        {
+            cubo.noValido()
+		}
   })
 
   game.start()
