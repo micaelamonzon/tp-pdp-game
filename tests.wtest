@@ -1,0 +1,64 @@
+import objetos.Bloque
+import objetos.Pincho
+import objetos.cubo
+
+
+describe "group of tests for cubo" {
+
+  test "el cubo avanza y salta correctamente" {
+    const pos = cubo.position().y()
+    cubo.iniciarSalto()
+
+    assert.that(cubo.estaSaltando())
+  }
+
+
+
+  test "El cubo sube al actualizar durante el salto" {
+      cubo.resetear(game.at(2,2))
+      const posInicial = cubo.position().y()
+      
+      cubo.iniciarSalto()
+      cubo.actualizar()
+
+      assert.that(cubo.position().y() > posInicial)
+    }
+}
+
+describe "group of tests for Pincho"{
+
+  test "el pincho se mueve hacia la izquierda" {
+    const pincho = new Pincho()
+    const posInicialx = pincho.position().x()
+    
+    pincho.actualizar()
+    
+    assert.that(pincho.position().x() < posInicialx)
+  }
+
+}
+
+describe "group of tests for Bloque"{
+
+  test "el bloque se mueve hacia la izquierda" {
+    const bloque = new Bloque()
+    const posInicialx = bloque.position().x()
+
+    bloque.actualizar()
+
+    assert.that(bloque.position().x() < posInicialx)
+  }
+
+}
+
+describe "testeo general"{
+
+  test "el cubo choca con el bloque si estan en la misma posicion" {
+    const bloque = new Bloque()
+    cubo.resetear(bloque.position()) // los pone en el mismo lugar
+
+    // Si el bloque ocupa la posición del cubo, significa colisión
+    assert.that(bloque.ocupaPos(cubo.position()))
+  }
+
+}
