@@ -15,38 +15,40 @@ program gd {
 
 	const pincho = new Pincho()
 	const bloque = new Bloque()
+	
 	pincho.setVelocidad(1)
 	bloque.setVelocidad(1)
+	
 	game.addVisual(pincho)
 	game.addVisual(bloque)
  	
 	const obstaculos = [ pincho, bloque ]
+
 	
 
 	const spawnCubo   = game.at(2, 2)
-  	const spawnPincho = game.at(80, 2)
-  	const spawnBloque = game.at(120, 2)
+  	const spawnPincho = game.at(100, 2)
+  	const spawnBloque = game.at(80, 2)
 
-	const reiniciarNivel = { 
-    cubo.resetear(spawnCubo)
-    game.addVisual(cubo)
-    pincho.moverA(spawnPincho)
-    bloque.moverA(spawnBloque)
-  }
-
- 	keyboard.space().onPressDo {cubo.iniciarSalto()}
+	keyboard.r().onPressDo{
+		cubo.resetear(spawnCubo)
+		game.addVisual(cubo)
+		pincho.moverA(spawnPincho)
+		bloque.moverA(spawnBloque)
+		obstaculos.forEach({o => o.setVelocidad(1)})
+		game.onTick(5000, "loop", self) 
+	}
+ 	
+	keyboard.space().onPressDo {cubo.iniciarSalto()}
  	
 	game.onTick(40, "Actualizar Objetos", {
-    obstaculos.forEach({ o => o.actualizar() })
-    cubo.actualizar()
-
-    if (obstaculos.any({ o => o.ocupaPos(cubo.position()) })) {
+	cubo.actualizar()
+    obstaculos.forEach({o => o.actualizar()})
+	if (obstaculos.any({ o => o.ocupaPos(cubo.position()) })) {
       cubo.chocar()
-      cubo.resetear(spawnCubo)
-      game.addVisual(cubo)
-      pincho.moverA(spawnPincho)
-      bloque.moverA(spawnBloque)
+	  obstaculos.forEach({o => o.setVelocidad(0)})
     }
+	
 	if(bloque.esSuperficie(cubo.position()))
         {
             cubo.valido()
@@ -56,6 +58,27 @@ program gd {
             cubo.noValido()
 		}
   })
+	
+	// loop del juego
+	game.onTick(5000, "loop", {
+	obstaculos.forEach({ o => o.setVelocidad(1) })
+	const numeroEstructura = ((1).randomUpTo(3))
+
+	if (numeroEstructura == 1) {
+		pincho.moverA(game.at(100, 2))
+		bloque.moverA(game.at(80, 2))
+	}
+	else if (numeroEstructura == 2) {
+		pincho.moverA(game.at(80, 2))
+		bloque.moverA(game.at(90, 2))
+	}
+	else {
+		pincho.moverA(game.at(80, 2))
+		bloque.moverA(game.at(110, 2))
+	}
+
+	game.onTick(5000, "loop", self) 
+})
 
   game.start()
 }

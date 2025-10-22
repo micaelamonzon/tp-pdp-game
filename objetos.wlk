@@ -3,6 +3,7 @@ object cubo {
  	var position = game.at(2,2)
  	var saltando = false
 	var bloqueDebajo = false
+	var vivo = true
  	var saltoRestante = 0
 	
 
@@ -17,8 +18,11 @@ object cubo {
   	method enElPiso() = position.y() == sueloOriginal || bloqueDebajo
   	method moverA(p)  { position = p }
   	method estaSaltando() = saltando
-	method chocar() = game.removeVisual(self)
 	
+	method chocar() {
+		game.removeVisual(self) 
+		vivo = false
+		}
 	method valido() {
         bloqueDebajo = true
     }
@@ -31,6 +35,7 @@ object cubo {
     position = posInicial
     saltando = false
     saltoRestante = 0
+	vivo = true
   }
 
 	method iniciarSalto() {
@@ -74,7 +79,7 @@ object cubo {
 
 class Pincho {
  
- 	var position = game.at(80,2)
+ 	var position = game.at(100,2)
 		
 	method image()    = "triangulo.png"
 	method position() = position
@@ -97,15 +102,12 @@ class Pincho {
  	var velocidad = 2
 	method setVelocidad(v) { velocidad = v }
 
-	method actualizar() {
-  	self.moverA(position.left(velocidad))
-  	if (position.x() < -4) self.moverA(game.at(game.width(), position.y()))
-	}
+	method actualizar(){self.moverA(position.left(velocidad))}
 }
 
 class Bloque{
 	
-	var position = game.at(120, 2)
+	var position = game.at(80, 2)
 	const property ancho = 5
 	const property altura = 5
 
@@ -117,10 +119,7 @@ class Bloque{
 	var velocidad = 2
 	method setVelocidad(v) { velocidad = v }
 
-	method actualizar() {
-  	self.moverA(position.left(velocidad))
-  	if (position.x() < -4) self.moverA(game.at(game.width(), position.y()))
-	}
+
 
 	method ocupaPos(pos) {
 		const xPos = pos.x()
@@ -147,4 +146,5 @@ class Bloque{
         const enSuperficieY = yPos == yBloque + altura + 2
         return enRangoX && enSuperficieY    
         }
+	method actualizar(){self.moverA(position.left(velocidad))}
 }
