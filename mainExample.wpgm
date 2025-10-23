@@ -1,4 +1,12 @@
 import wollok.game.*
+import objetos.*
+
+	program CuboGame {
+		juegoDeCubo.iniciar()
+		game.start()
+	}
+/*
+import wollok.game.*
 import  objetos.Pincho
 import  objetos.cubo
 import  objetos.Bloque
@@ -98,3 +106,9 @@ program gd {
 			cubo.chocar()
 		}
  	}) */
+
+
+
+	
+	
+	

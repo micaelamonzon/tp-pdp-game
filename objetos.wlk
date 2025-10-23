@@ -1,3 +1,181 @@
+const generadores = [
+	generadorDeMonedas, 
+	generadorDeTriangulos, 
+	generadorDeBloques
+	]
+
+	object paleta {
+	const property amarillo = "FFFF00FF"
+	const property blanco = "FFFFFFFF"
+	}
+
+	class Aviso{
+	method position() = game.at(22,16)
+	method text()
+	method textColor() = paleta.blanco()
+	}
+
+	object puntos{
+	method position() = game.at(2,17)
+	method text() = "PUNTUACION: " + cubo.puntos().toString()
+	method textColor() = paleta.amarillo()
+	}
+
+	object juegoDeCubo {
+	method iniciar() {
+		game.width(45)
+		game.height(20)
+		game.addVisual(cubo)
+		game.addVisual(puntos)
+		game.boardGround("fondo1.png")
+		game.onTick(1000, "aparecerObjeto", { generadores.anyOne().generar() })
+		keyboard.space().onPressDo({ cubo.saltar() })
+		game.whenCollideDo(cubo, { elemento => elemento.teChocoElDino() })
+	}
+	}
+
+	object normal {
+	method puntosRestados(n) = n
+	method puntosSumados(n) = n
+	method terminarJuego() {
+		cubo.detenerJuego()
+	}
+	method salto() {
+		if (cubo.position() == game.origin()) cubo.hacerSalto()
+	}
+	}
+
+	object cubo {
+	var property position = game.origin()
+	var property image = "cubo1.png"
+	var property puntos = 0
+	var property estado = normal
+	
+	method saltar() {
+		estado.salto()
+	}
+	
+	method hacerSalto() {
+		self.subir()
+		game.schedule(600, { self.bajar() })
+	}
+	
+	method bajar() {
+		position = game.origin()
+	}
+	
+	method subir() {
+		position = position.up(4)
+	}
+	
+	method sumarPtos(n) {
+		puntos += estado.puntosSumados(n)
+	}
+	
+	method restarPtos(n) {
+		puntos -= estado.puntosRestados(n)
+		if(self.puntos()<0)
+		self.perder()
+	}
+	
+	method perder() {
+		estado.terminarJuego()
+	}
+
+	method detenerJuego() {
+		game.stop()
+	}
+	}
+
+	object generadorDeMonedas{
+
+	method apareceYMovete(nuevoObstaculo) {
+		game.addVisual(nuevoObstaculo)
+		game.onTick(120, "desplazamiento", { nuevoObstaculo.desplazate() })
+	}
+
+	method generar() {
+		self.apareceYMovete(new Moneda(image = "moneda1.png"))
+	}
+	}
+
+	object generadorDeTriangulos{
+
+	method apareceYMovete(nuevoObstaculo) {
+		game.addVisual(nuevoObstaculo)
+		game.onTick(120, "desplazamiento", { nuevoObstaculo.desplazate() })
+	}
+
+	method generar() {
+		self.apareceYMovete(new Triangulo(image = "triangulo1.png"))
+	}
+	}
+
+	object generadorDeBloques{
+
+	method apareceYMovete(nuevoObstaculo) {
+		game.addVisual(nuevoObstaculo)
+		game.onTick(120, "desplazamiento", { nuevoObstaculo.desplazate() })
+	}
+
+	method generar() {
+		self.apareceYMovete(new Bloque(image = "bloque1.png"))
+	}
+	}
+
+	class Moneda{
+	var property position = game.at(game.width()-1, self.posY())
+	var property image
+	const valores = [4]
+	
+	method posY() = valores.anyOne()
+	
+	method desplazate() {
+		position = position.left(2)
+	}
+
+	method teChocoElDino() {
+		cubo.sumarPtos(5)
+		game.sound("cuboCoin.mp3").play()
+	}
+	}
+
+	class Triangulo{
+	var property position = game.at(game.width()-1, self.posY())
+	var property image
+	const valores = [0]
+	
+	method posY() = valores.anyOne()
+	
+	method desplazate() {
+		position = position.left(2)
+	}
+
+	method teChocoElDino() {
+		//cubo.restarPtos(4)
+		cubo.perder()
+	}
+	}
+
+	class Bloque{
+
+	var property position = game.at(game.width()-1, self.posY())
+	var property image
+	const valores = [0]
+	
+	method posY() = valores.anyOne()
+	
+	method desplazate() {
+		position = position.left(2)
+	}
+
+	method teChocoElDino() {
+		cubo.perder()
+	}
+	}
+
+
+/*
 object cubo {
  
  	var position = game.at(2,2)
@@ -148,3 +326,11 @@ class Bloque{
         }
 	method actualizar(){self.moverA(position.left(velocidad))}
 }
+*/
+
+
+	
+
+
+
+
