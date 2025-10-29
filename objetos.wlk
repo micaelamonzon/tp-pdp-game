@@ -45,39 +45,76 @@ const generadores = [
 	}
 	}
 
+
+	object invertido {
+	method puntosRestados(n) = n
+	method puntosSumados(n) = n
+	
+	method terminarJuego() {
+		cubo.detenerJuego()
+	}
+
+	method salto() {
+	if (cubo.position().y() == 16) cubo.hacerSaltoInvertido()
+	}
+	}
+
 	object cubo {
 	var property position = game.origin()
 	var property image = "cubo1.png"
 	var property puntos = 0
 	var property estado = normal
-	
+
 	method saltar() {
 		estado.salto()
 	}
-	
+
 	method hacerSalto() {
+	if (estado == normal) {
 		self.subir()
 		game.schedule(600, { self.bajar() })
+	} else {
+		self.bajar()
+		game.schedule(600, { self.subir() })
 	}
-	
-	method bajar() {
-		position = game.origin()
 	}
-	
+
+	method hacerSaltoInvertido() {
+    self.subir()
+    game.schedule(600, { self.bajar() })
+	}
+
 	method subir() {
+	if (estado == normal) {
 		position = position.up(4)
+	} else {
+		position = position.down(4)
 	}
+	}
+
+	method bajar() {
+	if (estado == normal) {
+		position = game.origin()
+	} else {
+		position = game.at(position.x(), 16)
+	}
+	}
+
 	
+
 	method sumarPtos(n) {
 		puntos += estado.puntosSumados(n)
+		if (puntos >= 100 && estado != invertido) {
+			self.invertirMundo()
+		}
 	}
-	
+
 	method restarPtos(n) {
 		puntos -= estado.puntosRestados(n)
-		if(self.puntos()<0)
-		self.perder()
+		if (self.puntos() < 0)
+			self.perder()
 	}
-	
+
 	method perder() {
 		estado.terminarJuego()
 	}
@@ -85,7 +122,16 @@ const generadores = [
 	method detenerJuego() {
 		game.stop()
 	}
+
+	method invertirMundo() {
+		estado = invertido
+		position = game.at(position.x(), 16)
+
+		game.allVisuals().forEach({ visual =>
+        if (visual.image() == "triangulo1.png") {visual.image("trianguloinvertido.png")}})
 	}
+}
+
 
 	class Generador {
 	method generar()
@@ -100,10 +146,13 @@ const generadores = [
 	}
 	}
 
-	object generadorDeTriangulos inherits Generador{
-	override method generar() {
-		self.apareceYMovete(new Triangulo(image = "triangulo1.png"))
-	}
+	object generadorDeTriangulos inherits Generador {
+    override method generar() {
+        if (cubo.estado() == invertido)
+            self.apareceYMovete(new Triangulo(image = "trianguloinvertido.png"))
+        else
+            self.apareceYMovete(new Triangulo(image = "triangulo1.png"))
+    }
 	}
 
 	object generadorDeBloques inherits Generador{
@@ -118,7 +167,11 @@ const generadores = [
 	var property image
 	const valores = [0, 4]
 	
-	method posY() = valores.anyOne()
+	method posY() {
+		if (cubo.estado() == invertido) return 16
+		else return valores.anyOne()
+	}
+	
 	method teChocoElCubo()
 	method desplazate() {
 		position = position.left(2)
@@ -126,24 +179,41 @@ const generadores = [
 	}
 
 
-	class Moneda inherits Obstaculo{
-	override method posY() = 4
-	override method teChocoElCubo() {
-		cubo.sumarPtos(5)
-		game.sound("cuboCoin.mp3").play()
-	}
+
+	class Moneda inherits Obstaculo {
+    override method posY() {
+        if (cubo.estado() == invertido) 
+            return 12  
+        else 
+            return 4
+    }
+    
+    override method teChocoElCubo() {
+        cubo.sumarPtos(5)
+        game.sound("cuboCoin.mp3").play()
+    }
 	}
 
-	class Triangulo inherits Obstaculo{
-	override method posY() = 0
+
+
+	class Triangulo inherits Obstaculo {
+	override method posY() {
+		if (cubo.estado() == invertido) return 16
+		else return 0
+	}
+
 	override method teChocoElCubo() {
-		//cubo.restarPtos(4)
 		cubo.perder()
 	}
 	}
 
-	class Bloque inherits Obstaculo{
-	override method posY() = 0
+
+	class Bloque inherits Obstaculo {
+	override method posY() {
+		if (cubo.estado() == invertido) return 16
+		else return 0
+	}
+
 	override method teChocoElCubo() {
 		cubo.perder()
 	}
