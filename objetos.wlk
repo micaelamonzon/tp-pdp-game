@@ -30,7 +30,7 @@ const generadores = [
 		game.boardGround("fondo1.png")
 		game.onTick(1000, "aparecerObjeto", { generadores.anyOne().generar() })
 		keyboard.space().onPressDo({ cubo.saltar() })
-		game.whenCollideDo(cubo, { elemento => elemento.teChocoElDino() })
+		game.whenCollideDo(cubo, { elemento => elemento.teChocoElCubo() })
 	}
 	}
 
@@ -87,89 +87,64 @@ const generadores = [
 	}
 	}
 
-	object generadorDeMonedas{
-
+	class Generador {
+	method generar()
 	method apareceYMovete(nuevoObstaculo) {
 		game.addVisual(nuevoObstaculo)
 		game.onTick(120, "desplazamiento", { nuevoObstaculo.desplazate() })
 	}
-
-	method generar() {
+	}
+	object generadorDeMonedas inherits Generador{
+	override method generar() {
 		self.apareceYMovete(new Moneda(image = "moneda1.png"))
 	}
 	}
 
-	object generadorDeTriangulos{
-
-	method apareceYMovete(nuevoObstaculo) {
-		game.addVisual(nuevoObstaculo)
-		game.onTick(120, "desplazamiento", { nuevoObstaculo.desplazate() })
-	}
-
-	method generar() {
+	object generadorDeTriangulos inherits Generador{
+	override method generar() {
 		self.apareceYMovete(new Triangulo(image = "triangulo1.png"))
 	}
 	}
 
-	object generadorDeBloques{
-
-	method apareceYMovete(nuevoObstaculo) {
-		game.addVisual(nuevoObstaculo)
-		game.onTick(120, "desplazamiento", { nuevoObstaculo.desplazate() })
-	}
-
-	method generar() {
+	object generadorDeBloques inherits Generador{
+	override method generar() {
 		self.apareceYMovete(new Bloque(image = "bloque1.png"))
 	}
 	}
 
-	class Moneda{
+
+	class Obstaculo {
 	var property position = game.at(game.width()-1, self.posY())
 	var property image
-	const valores = [4]
+	const valores = [0, 4]
 	
 	method posY() = valores.anyOne()
-	
+	method teChocoElCubo()
 	method desplazate() {
 		position = position.left(2)
 	}
+	}
 
-	method teChocoElDino() {
+
+	class Moneda inherits Obstaculo{
+	override method posY() = 4
+	override method teChocoElCubo() {
 		cubo.sumarPtos(5)
 		game.sound("cuboCoin.mp3").play()
 	}
 	}
 
-	class Triangulo{
-	var property position = game.at(game.width()-1, self.posY())
-	var property image
-	const valores = [0]
-	
-	method posY() = valores.anyOne()
-	
-	method desplazate() {
-		position = position.left(2)
-	}
-
-	method teChocoElDino() {
+	class Triangulo inherits Obstaculo{
+	override method posY() = 0
+	override method teChocoElCubo() {
 		//cubo.restarPtos(4)
 		cubo.perder()
 	}
 	}
 
-	class Bloque{
-
-	var property position = game.at(game.width()-1, self.posY())
-	var property image
-	const valores = [0]
-	
-	method posY() = valores.anyOne()
-	
-	method desplazate() {
-		position = position.left(2)
-	}
-
-	method teChocoElDino() {
+	class Bloque inherits Obstaculo{
+	override method posY() = 0
+	override method teChocoElCubo() {
 		cubo.perder()
 	}
 	}
