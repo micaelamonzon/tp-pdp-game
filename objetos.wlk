@@ -1,3 +1,5 @@
+import visuales.*
+
 const generadores = [
 	generadorDeMonedas, 
 	generadorDeTriangulos, 
@@ -22,16 +24,28 @@ const generadores = [
 	}
 
 	object juegoDeCubo {
-	method iniciar() {
-		game.width(45)
-		game.height(20)
-		game.addVisual(cubo)
-		game.addVisual(puntos)
-		game.boardGround("fondo1.png")
-		game.onTick(1000, "aparecerObjeto", { generadores.anyOne().generar() })
-		keyboard.space().onPressDo({ cubo.saltar() })
-		game.whenCollideDo(cubo, { elemento => elemento.teChocoElCubo() })
+		var escenarioActual = self
+		method escenarioActual() = escenarioActual
+		method iniciar() {
+			game.width(45)
+    		game.height(20)
+			game.addVisual(pantallaInicial)
+			keyboard.p().onPressDo({self.cambiarEscenario(self)})
+		}
+		method clearGame() {
+		game.allVisuals().forEach({visual => game.removeVisual(visual)})
 	}
+		method cambiarEscenario(menu){
+			escenarioActual = menu
+			self.clearGame()
+			game.addVisual(fondoDelJuego)
+			game.addVisual(cubo)
+			game.addVisual(puntos)
+			game.boardGround("fondo1.png")
+			game.onTick(1000, "aparecerObjeto", { generadores.anyOne().generar() })
+			keyboard.space().onPressDo({ cubo.saltar() })
+			game.whenCollideDo(cubo, { elemento => elemento.teChocoElCubo() })
+		}
 	}
 
 	object normal {
@@ -221,6 +235,21 @@ const generadores = [
 
 
 /*
+
+object juegoDeCubo {
+	method iniciar() {
+		game.width(45)
+		game.height(20)
+		game.addVisual(cubo)
+		game.addVisual(puntos)
+		game.boardGround("fondo1.png")
+		game.onTick(1000, "aparecerObjeto", { generadores.anyOne().generar() })
+		keyboard.space().onPressDo({ cubo.saltar() })
+		game.whenCollideDo(cubo, { elemento => elemento.teChocoElCubo() })
+	}
+	}
+
+
 object cubo {
  
  	var position = game.at(2,2)

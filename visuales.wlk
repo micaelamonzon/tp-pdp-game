@@ -1,0 +1,21 @@
+import objetos.*
+
+class Visual {
+    var property image 
+    var property position = game.origin() 
+
+    method teChocoElDino() {
+    // no hace nada, porque los Visuales del fondo no afectan el juego
+}
+
+}
+
+const pantallaInicial = new Visual (
+    image = "fondoInicio2.png",
+    position = game.at(0,0)
+)
+
+const fondoDelJuego = new Visual (
+    image = "fondo1.png",
+    position = game.at(0,0)
+)
