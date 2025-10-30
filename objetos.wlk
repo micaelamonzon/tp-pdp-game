@@ -41,7 +41,6 @@ const generadores = [
 			game.addVisual(fondoDelJuego)
 			game.addVisual(cubo)
 			game.addVisual(puntos)
-			game.boardGround("fondo1.png")
 			game.onTick(1000, "aparecerObjeto", { generadores.anyOne().generar() })
 			keyboard.space().onPressDo({ cubo.saltar() })
 			game.whenCollideDo(cubo, { elemento => elemento.teChocoElCubo() })
