@@ -1,14 +1,4 @@
 import visuales.*
-
-const generadores = [
-	generadorDeMonedas, 
-	generadorDeTriangulos, 
-	generadorDeBloques,
-	generadorDeEstrellas,
-	generadorBotas,
-	generadorJetpack       
-	]
-
 	object paleta {
 	const property amarillo = "FFFF00FF"
 	const property blanco = "FFFFFFFF"
@@ -28,6 +18,7 @@ const generadores = [
 
 	object juegoDeCubo {
 		var escenarioActual = self
+		
 		method escenarioActual() = escenarioActual
 		method iniciar() {
 			game.width(45)
@@ -44,10 +35,13 @@ const generadores = [
 			game.addVisual(fondoDelJuego)
 			game.addVisual(cubo)
 			game.addVisual(puntos)
-			game.onTick(1000, "aparecerObjeto", { generadores.anyOne().generar() })
+			game.onTick(1000, "aparecerObjeto", { self.seleccionarYGenerar() })
 			keyboard.space().onPressDo({ cubo.saltar() })
 			game.whenCollideDo(cubo, { elemento => elemento.teChocoElCubo() })
 		}
+		method seleccionarYGenerar() {
+        cubo.estado().generadores().anyOne().generar() 
+    }
 	}
 
 	object normal {
@@ -56,16 +50,19 @@ const generadores = [
 	method terminarJuego() {
 		cubo.detenerJuego()
 	}
+	method generadores() = [generadorDeMonedas, generadorDeTriangulos,generadorDeBloques,generadorPortal,generadorDeEstrellas]
+
 	method salto() {
 		if (cubo.position() == game.origin()) cubo.hacerSalto()
 	}
+	
 	}
 
 
 	object invertido {
 	method puntosRestados(n) = n
 	method puntosSumados(n) = n
-	
+	method generadores() = [generadorDeMonedas, generadorDeBloques, generadorDeEstrellas,generadorBotas,generadorJetpack,generadorDeTriangulos]
 	method terminarJuego() {
 		cubo.detenerJuego()
 	}
@@ -298,13 +295,30 @@ const generadores = [
 		game.sound("powerup.mp3").play()
 	}
 	}
+
+	class Portal inherits Obstaculo {
+	override method posY() {
+		if (cubo.estado() == invertido) return 12 else return 4
+	}
+	override method teChocoElCubo() {
+		cubo.invertirMundo()
+		controlPowerUp.deshabilitarPortal()
+		self.destruir()
+		game.sound("powerup.mp3").play()
+	}
+	method destruir() {
+        game.removeVisual(self)
+    }
+	}
 	
 	object controlPowerUp {
     var property puntosNecesariosBotas = 10
     var property puntosNecesariosJetpack = 0
-    
-	method puedeAparecerBotas() = cubo.puntos() > puntosNecesariosBotas
-	method puedeAparecerJetpack() = cubo.puntos() > puntosNecesariosJetpack
+    var property puntosNecesariosPortal = 30
+	var property portalHabilitado = true
+
+	method puedeAparecerBotas() = cubo.puntos() > puntosNecesariosBotas 
+	method puedeAparecerJetpack() = cubo.puntos() > puntosNecesariosJetpack 
     
 	method aumentarPuntosBotas() {
         puntosNecesariosBotas += 20
@@ -312,6 +326,11 @@ const generadores = [
 	method aumentarPuntosJetpack() {
         puntosNecesariosJetpack += 30
     }
+
+	method puedeAparecerPortal() = cubo.puntos() > puntosNecesariosPortal && portalHabilitado
+	method deshabilitarPortal () {
+		portalHabilitado = false
+	}
 }
 	object generadorBotas inherits Generador {
 	override method generar() {
@@ -330,6 +349,13 @@ const generadores = [
 	}
 	}
 
+	object generadorPortal inherits Generador {
+	override method generar() {
+		if (controlPowerUp.puedeAparecerPortal()) {	
+		self.apareceYMovete(new Portal(image = "portal.png"))
+		}
+	}
+	}
 /*
 
 object juegoDeCubo {
