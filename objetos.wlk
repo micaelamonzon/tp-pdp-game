@@ -302,8 +302,6 @@ import visuales.*
 	}
 	override method teChocoElCubo() {
 		cubo.invertirMundo()
-		controlPowerUp.deshabilitarPortal()
-		self.destruir()
 		game.sound("powerup.mp3").play()
 	}
 	method destruir() {
@@ -315,7 +313,6 @@ import visuales.*
     var property puntosNecesariosBotas = 10
     var property puntosNecesariosJetpack = 0
     var property puntosNecesariosPortal = 30
-	var property portalHabilitado = true
 
 	method puedeAparecerBotas() = cubo.puntos() > puntosNecesariosBotas 
 	method puedeAparecerJetpack() = cubo.puntos() > puntosNecesariosJetpack 
@@ -327,10 +324,7 @@ import visuales.*
         puntosNecesariosJetpack += 30
     }
 
-	method puedeAparecerPortal() = cubo.puntos() > puntosNecesariosPortal && portalHabilitado
-	method deshabilitarPortal () {
-		portalHabilitado = false
-	}
+	method puedeAparecerPortal() = cubo.puntos() > puntosNecesariosPortal 
 }
 	object generadorBotas inherits Generador {
 	override method generar() {
