@@ -3,7 +3,8 @@ import visuales.*
 const generadores = [
 	generadorDeMonedas, 
 	generadorDeTriangulos, 
-	generadorDeBloques
+	generadorDeBloques,
+	generadorDeEstrellas       
 	]
 
 	object paleta {
@@ -77,6 +78,7 @@ const generadores = [
 	var property image = "cubo1.png"
 	var property puntos = 0
 	var property estado = normal
+	var property escudo = false
 
 	method saltar() {
 		estado.salto()
@@ -143,6 +145,11 @@ const generadores = [
 		game.allVisuals().forEach({ visual =>
         if (visual.image() == "triangulo1.png") {visual.image("trianguloinvertido.png")}})
 	}
+
+	method tieneEscudo() = escudo
+	method activarEscudo() { escudo = true }
+	method gastarEscudo() { escudo = false }
+
 }
 
 
@@ -216,7 +223,7 @@ const generadores = [
 	}
 
 	override method teChocoElCubo() {
-		cubo.perder()
+    if (cubo.tieneEscudo()) cubo.gastarEscudo() else cubo.perder()
 	}
 	}
 
@@ -228,7 +235,26 @@ const generadores = [
 	}
 
 	override method teChocoElCubo() {
-		cubo.perder()
+		 if (cubo.tieneEscudo()) cubo.gastarEscudo() else cubo.perder()
+	}
+	}
+
+
+	class Estrella inherits Obstaculo {
+	override method posY() {
+		if (cubo.estado() == invertido) return 12 else return 4
+	}
+	override method teChocoElCubo() {
+		cubo.activarEscudo()
+		game.sound("powerup.mp3").play()
+	}
+	}
+
+	object generadorDeEstrellas inherits Generador {
+	override method generar() {
+		if ([true, false, false, false, false].anyOne()) {
+		self.apareceYMovete(new Estrella(image = "estrella.png"))
+		}
 	}
 	}
 
