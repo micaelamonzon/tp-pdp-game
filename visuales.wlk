@@ -4,7 +4,7 @@ class Visual {
     var property image 
     var property position = game.origin() 
 
-    method teChocoElDino() {
+    method teChocoElCubo() {
     // no hace nada, porque los Visuales del fondo no afectan el juego
 }
 
@@ -17,5 +17,10 @@ const pantallaInicial = new Visual (
 
 const fondoDelJuego = new Visual (
     image = "fondo1.png",
+    position = game.at(0,0)
+)
+
+const fondoPerder = new Visual (
+    image = "fondoFinall.png",
     position = game.at(0,0)
 )

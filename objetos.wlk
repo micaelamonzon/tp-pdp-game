@@ -137,6 +137,11 @@ import visuales.*
 
 	method detenerJuego() {
 		game.stop()
+		juegoDeCubo.clearGame()
+		game.addVisual(fondoPerder)
+
+		puntosFinal.actualizarPuntos(puntos)
+		game.addVisual(puntosFinal)
 	}
 
 	method invertirMundo() {
@@ -168,6 +173,18 @@ import visuales.*
 	method devolverDelaySalto() {
 	  delaySalto = 600
 	}
+}
+
+object puntosFinal {
+    var puntosFinales = 0
+
+    method position() = game.at(15,10)
+    method text() = "PUNTAJE FINAL: " + puntosFinales.toString()
+    method textColor() = paleta.blanco()
+
+    method actualizarPuntos(n) {
+        puntosFinales = n
+    }
 }
 
 
