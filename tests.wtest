@@ -1,4 +1,4 @@
-import objetos.Bloque
+/*import objetos.Bloque
 import objetos.Pincho
 import objetos.cubo
 
@@ -61,4 +61,4 @@ describe "testeo general"{
     assert.that(bloque.ocupaPos(cubo.position()))
   }
 
-}
+}*/

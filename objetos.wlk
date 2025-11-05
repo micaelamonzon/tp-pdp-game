@@ -4,7 +4,9 @@ const generadores = [
 	generadorDeMonedas, 
 	generadorDeTriangulos, 
 	generadorDeBloques,
-	generadorDeEstrellas       
+	generadorDeEstrellas,
+	generadorBotas,
+	generadorJetpack       
 	]
 
 	object paleta {
@@ -79,6 +81,8 @@ const generadores = [
 	var property puntos = 0
 	var property estado = normal
 	var property escudo = false
+	var property alturaSalto = 4
+	var property delaySalto = 600
 
 	method saltar() {
 		estado.salto()
@@ -87,23 +91,23 @@ const generadores = [
 	method hacerSalto() {
 	if (estado == normal) {
 		self.subir()
-		game.schedule(600, { self.bajar() })
+		game.schedule(delaySalto, { self.bajar() })
 	} else {
 		self.bajar()
-		game.schedule(600, { self.subir() })
+		game.schedule(delaySalto, { self.subir() })
 	}
 	}
 
 	method hacerSaltoInvertido() {
     self.subir()
-    game.schedule(600, { self.bajar() })
+    game.schedule(delaySalto, { self.bajar() })
 	}
 
 	method subir() {
 	if (estado == normal) {
-		position = position.up(4)
+		position = position.up(alturaSalto)
 	} else {
-		position = position.down(4)
+		position = position.down(alturaSalto)
 	}
 	}
 
@@ -150,6 +154,23 @@ const generadores = [
 	method activarEscudo() { escudo = true }
 	method gastarEscudo() { escudo = false }
 
+	method mejorarSalto() {
+		alturaSalto = 8
+		game.schedule(6000,{self.devolverSalto()})
+	}
+
+	method devolverSalto(){
+		alturaSalto = 4
+	}
+
+	method mejorarDelaySalto(){
+		delaySalto = 1200
+		game.schedule(10000,{self.devolverDelaySalto()})
+	}
+
+	method devolverDelaySalto() {
+	  delaySalto = 600
+	}
 }
 
 
@@ -258,6 +279,56 @@ const generadores = [
 	}
 	}
 
+	class Botas inherits Obstaculo {
+	override method posY() {
+		if (cubo.estado() == invertido) return 12 else return 4
+	}
+	override method teChocoElCubo() {
+		cubo.mejorarSalto()
+		game.sound("powerup.mp3").play()
+	}
+	}
+
+	class Jetpack inherits Obstaculo {
+	override method posY() {
+		if (cubo.estado() == invertido) return 12 else return 4
+	}
+	override method teChocoElCubo() {
+		cubo.mejorarDelaySalto()
+		game.sound("powerup.mp3").play()
+	}
+	}
+	
+	object controlPowerUp {
+    var property puntosNecesariosBotas = 10
+    var property puntosNecesariosJetpack = 0
+    
+	method puedeAparecerBotas() = cubo.puntos() > puntosNecesariosBotas
+	method puedeAparecerJetpack() = cubo.puntos() > puntosNecesariosJetpack
+    
+	method aumentarPuntosBotas() {
+        puntosNecesariosBotas += 20
+    }
+	method aumentarPuntosJetpack() {
+        puntosNecesariosJetpack += 30
+    }
+}
+	object generadorBotas inherits Generador {
+	override method generar() {
+		if (controlPowerUp.puedeAparecerBotas()) {
+		controlPowerUp.aumentarPuntosBotas()	
+		self.apareceYMovete(new Botas(image = "botas.png"))
+		}
+	}
+	}
+	object generadorJetpack inherits Generador {
+	override method generar() {
+		if (controlPowerUp.puedeAparecerJetpack()) {
+		controlPowerUp.aumentarPuntosJetpack()	
+		self.apareceYMovete(new Jetpack(image = "jetpack.png"))
+		}
+	}
+	}
 
 /*
 
