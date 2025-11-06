@@ -31,9 +31,7 @@ import visuales.*
 	}
 		method cambiarEscenario(menu){
 			escenarioActual = menu
-			self.clearGame()
-			
-			fondo.nivel1()                 
+			self.clearGame()               
 			game.addVisual(fondoDelJuego)
 			game.addVisual(cubo)
 			game.addVisual(puntos)
@@ -369,6 +367,39 @@ object puntosFinal {
 		}
 	}
 	}
+
+
+	/* preguntar mañana
+
+	object fondo {
+  var property image = "fondo1.png"
+  method position() = game.at(0,0)
+
+  method nivel1() { image = "fondo1.png" }
+  method cambiar() {
+    if (image == "fondo1.png") image = "fondoNivel2.png"
+    else image = "fondo1.png"
+ 	 }
+	}
+
+	// cambiar escenario
+	self.clearGame()
+	fondo.nivel1()
+	game.addVisual(fondo)  
+	game.addVisual(cubo)
+	game.addVisual(puntos)
+
+	// en portal
+	override method teChocoElCubo() {
+		cubo.invertirMundo()
+		fondo.cambiar()
+		game.sound("powerup.mp3").play()
+		self.destruir() 
+	  }
+
+
+	*/
+
 
 /*
 
