@@ -32,6 +32,8 @@ import visuales.*
 		method cambiarEscenario(menu){
 			escenarioActual = menu
 			self.clearGame()
+			
+			fondo.nivel1()                 
 			game.addVisual(fondoDelJuego)
 			game.addVisual(cubo)
 			game.addVisual(puntos)
@@ -318,8 +320,8 @@ object puntosFinal {
 		if (cubo.estado() == invertido) return 12 else return 4
 	}
 	override method teChocoElCubo() {
-		cubo.invertirMundo()
-		game.sound("powerup.mp3").play()
+		cubo.invertirMundo()                        
+  		game.sound("powerup.mp3").play()        
 	}
 	method destruir() {
         game.removeVisual(self)
@@ -367,6 +369,7 @@ object puntosFinal {
 		}
 	}
 	}
+
 /*
 
 object juegoDeCubo {
