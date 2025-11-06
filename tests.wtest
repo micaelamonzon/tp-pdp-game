@@ -1,52 +1,90 @@
-/*import objetos.Bloque
-import objetos.Pincho
-import objetos.cubo
+import objetos.*
+
 
 
 describe "group of tests for cubo" {
 
-  test "el cubo avanza y salta correctamente" {
-    const pos = cubo.position().y()
-    cubo.iniciarSalto()
+  test "el cubo puede saltar" {
+    const posInicialY = cubo.position().y()
+    cubo.saltar()
 
-    assert.that(cubo.estaSaltando())
+    assert.that(cubo.position().y() != posInicialY)
+  }
+
+  test "el cube sube al saltar"{
+    const posInicialY = cubo.position().y()
+    cubo.saltar()
+
+    assert.that(cubo.position().y() > posInicialY)
+  }
+
+  test "cuando llega a 100 se invierte el mundo"{
+    cubo.sumarPtos(100)
+
+    assert.that(cubo.estado() == invertido)
   }
 
 
-
-  test "El cubo sube al actualizar durante el salto" {
-      cubo.resetear(game.at(2,2))
-      const posInicial = cubo.position().y()
-      
-      cubo.iniciarSalto()
-      cubo.actualizar()
-
-      assert.that(cubo.position().y() > posInicial)
-    }
 }
 
-describe "group of tests for Pincho"{
+describe "group of tests for Obstaculos"{
 
-  test "el pincho se mueve hacia la izquierda" {
-    const pincho = new Pincho()
-    const posInicialx = pincho.position().x()
+  test "el triangulo se mueve hacia la izquierda" {
+    const triangulo = new Triangulo(image = "triangulo1.png")
+    const posInicialx = triangulo.position().x()
     
-    pincho.actualizar()
+    triangulo.desplazate()
     
-    assert.that(pincho.position().x() < posInicialx)
+    assert.that(triangulo.position().x() < posInicialx)
   }
-
-}
-
-describe "group of tests for Bloque"{
 
   test "el bloque se mueve hacia la izquierda" {
-    const bloque = new Bloque()
+    const bloque = new Bloque(image = "bloque1.png")
     const posInicialx = bloque.position().x()
 
-    bloque.actualizar()
+    bloque.desplazate()
 
     assert.that(bloque.position().x() < posInicialx)
+  }
+
+  test "la moneda suma puntos" {
+    const moneda = new Moneda(image = "moneda1.png")
+    const puntosInicial = cubo.puntos()
+
+    moneda.teChocoElCubo()
+
+    assert.that(cubo.puntos() > puntosInicial)
+  }
+
+  test "el cubo tiene un escudo cuando choca con la estrella"{
+    const estrella = new Estrella(image = "estrella.png")
+    cubo.gastarEscudo()
+
+    estrella.teChocoElCubo()
+    
+    assert.that(cubo.tieneEscudo())
+  }
+
+  test "el portal te lleva al nivel 2"{
+    const portal = new Portal (image = "portal.png")
+    const estadoInicial = cubo.estado()
+
+    portal.teChocoElCubo()
+
+    assert.that(cubo.estado() != estadoInicial)
+
+  }
+
+}
+
+/*
+describe "testeo general"{
+
+  test "el cubo choca con el bloque si estan en la misma posicion" {
+    const bloque = new Bloque( image = "bloque1.png")
+
+    // Si el bloque ocupa la posición del cubo, significa colisión
+    assert.that(cubo.position() == bloque.position())
   }
 
 }

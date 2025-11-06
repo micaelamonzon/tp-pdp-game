@@ -6,7 +6,7 @@ import objetos.*
 		game.start()
 	}
 /*
-import wollok.game.*
+import wollok.game.
 import  objetos.Pincho
 import  objetos.cubo
 import  objetos.Bloque
