@@ -1,21 +1,21 @@
 
 
-## Geometry Dash
-# Integrantes del Grupo:
+# Geometry Dash
+## Integrantes del Grupo
 Lucas Fajardo (Lucard02)
 Paz Trevisani (paztre)
 Felipe Farret (Felipe343434)
 Micaela Monzon (micaelamonzon)
 Rocio Saucedo (rorosau)
 
-## Funcionamiento del juego.
+# Funcionamiento del juego.
 El objetivo del juego es juntar la mayor cantidad de puntos juntando monedas y esquivando obstaculos. Está dividido en dos niveles; el primero termina una vez que el objecto cubo consume el portal y el juego completo se invierte. Cuando el objeto choca contra cualquiera de los obstaculos, el juego termina.
 
-# Controles.
+## Controles.
 P Para comenzar el Juego.
 Space para saltar.
 
-## Teoría y Diagrama de Clases.
+# Teoría y Diagrama de Clases.
 En nuestro código fuimos aplicando diferentes conceptos del paradigma orientado a objectos, tales como la herencia, polimorfismo, abstraccion y los objectos. Además, también utilizamos los generadores. Estos diversos temas teóricos se pueden ver reflejados tanto en el código como en el Diagrama.
 
 La Herencia fue utilizada, fundamentalmente, en la clase Obstaculo, a tráves de la cual construimos aquellos obstaculos que utilizamos para distintas cosas en el juego, tales como la Moneda, el Triangulo, el Portal o las Botas. Debido a que utilizamos las clases, todas esas subclases heredan los atributos comunes, position e imagen, y los metodos compartidos, que se van redefiniendo según su propio comportamiento con la utilizacion del override. Fueron definidos como clases ya que necesitamos crear múltiples de ellos, porque cada uno posee su propio estado interno. Sin embargo, la Herencia también puede verse en los Generadores.
