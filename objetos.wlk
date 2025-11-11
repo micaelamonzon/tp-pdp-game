@@ -326,7 +326,48 @@ object puntosFinal {
     }
 	}
 	
-	object controlPowerUp {
+		object generadorBotas inherits Generador {
+	var property puntosNecesariosBotas = 10
+	method puedeAparecerBotas() = cubo.puntos() > puntosNecesariosBotas
+	method aumentarPuntosBotas() {
+    	puntosNecesariosBotas += 20
+    }
+	override method generar() {
+		if (self.puedeAparecerBotas()) {
+		self.aumentarPuntosBotas()	
+		self.apareceYMovete(new Botas(image = "botas.png"))
+		}
+	}
+	}
+	object generadorJetpack inherits Generador {
+	var property puntosNecesariosJetpack = 0
+	method puedeAparecerJetpack() = cubo.puntos() > puntosNecesariosJetpack 
+	method aumentarPuntosJetpack() {
+        puntosNecesariosJetpack += 30
+    }
+	override method generar() {
+		if (self.puedeAparecerJetpack()) {
+		self.aumentarPuntosJetpack()	
+		self.apareceYMovete(new Jetpack(image = "jetpack.png"))
+		}
+	}
+	}
+
+	object generadorPortal inherits Generador {
+	var property puntosNecesariosPortal = 30
+	method puedeAparecerPortal() = cubo.puntos() > puntosNecesariosPortal
+	override method generar() {
+		if (self.puedeAparecerPortal()) {	
+		self.apareceYMovete(new Portal(image = "portal.png"))
+		}
+	}
+	}
+
+
+	/* 
+	commit correccion botas etc 
+
+		object controlPowerUp {
     var property puntosNecesariosBotas = 10
     var property puntosNecesariosJetpack = 0
     var property puntosNecesariosPortal = 30
@@ -367,9 +408,15 @@ object puntosFinal {
 		}
 	}
 	}
-
-
-	/* preguntar mañana
+	
+	
+	
+	
+	
+	
+	
+	
+	preguntar mañana
 
 	object fondo {
   var property image = "fondo1.png"
