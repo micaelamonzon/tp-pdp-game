@@ -24,3 +24,8 @@ const fondoPerder = new Visual (
     image = "fondoFinall.png",
     position = game.at(0,0)
 )
+
+const fondo2 = new Visual (
+    image = "fondoNuevo2.png",
+    position = game.at(0,0)
+)

@@ -19,20 +19,20 @@ import visuales.*
 	object juegoDeCubo {
 		var escenarioActual = self
 		
-		method escenarioActual() = escenarioActual
+		method escenarioActual() = pantallaInicial
 		method iniciar() {
 			game.width(45)
     		game.height(20)
 			game.addVisual(pantallaInicial)
-			keyboard.p().onPressDo({self.cambiarEscenario(self)})
+			keyboard.p().onPressDo({self.cambiarEscenario(fondoDelJuego)})
 		}
 		method clearGame() {
 		game.allVisuals().forEach({visual => game.removeVisual(visual)})
 	}
-		method cambiarEscenario(menu){
-			escenarioActual = menu
+		method cambiarEscenario(nuevoFondo){
+			escenarioActual = nuevoFondo
 			self.clearGame()               
-			game.addVisual(fondoDelJuego)
+			game.addVisual(nuevoFondo)
 			game.addVisual(cubo)
 			game.addVisual(puntos)
 			game.onTick(1000, "aparecerObjeto", { self.seleccionarYGenerar() })
@@ -121,6 +121,7 @@ import visuales.*
 	method sumarPtos(n) {
 		puntos += estado.puntosSumados(n)
 		if (puntos >= 100 && estado != invertido) {
+			juegoDeCubo.cambiarEscenario(fondo2)
 			self.invertirMundo()
 		}
 	}
@@ -365,6 +366,39 @@ object puntosFinal {
 
 
 	/* 
+	commit aniadir fondo 
+	object juegoDeCubo {
+		var escenarioActual = self
+		
+		method escenarioActual() = escenarioActual
+		method iniciar() {
+			game.width(45)
+    		game.height(20)
+			game.addVisual(pantallaInicial)
+			keyboard.p().onPressDo({self.cambiarEscenario(self)})
+		}
+		method clearGame() {
+		game.allVisuals().forEach({visual => game.removeVisual(visual)})
+	}
+		method cambiarEscenario(menu){
+			escenarioActual = menu
+			self.clearGame()               
+			game.addVisual(fondoDelJuego)
+			game.addVisual(cubo)
+			game.addVisual(puntos)
+			game.onTick(1000, "aparecerObjeto", { self.seleccionarYGenerar() })
+			keyboard.space().onPressDo({ cubo.saltar() })
+			game.whenCollideDo(cubo, { elemento => elemento.teChocoElCubo() })
+		}
+		method seleccionarYGenerar() {
+        cubo.estado().generadores().anyOne().generar() 
+    }
+	}
+
+
+
+
+
 	commit correccion botas etc 
 
 		object controlPowerUp {
