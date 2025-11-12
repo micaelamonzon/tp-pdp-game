@@ -120,10 +120,6 @@ import visuales.*
 
 	method sumarPtos(n) {
 		puntos += estado.puntosSumados(n)
-		if (puntos >= 100 && estado != invertido) {
-			juegoDeCubo.cambiarEscenario(fondo2)
-			self.invertirMundo()
-		}
 	}
 
 	method restarPtos(n) {
@@ -146,6 +142,7 @@ import visuales.*
 	}
 
 	method invertirMundo() {
+		juegoDeCubo.cambiarEscenario(fondo2)
 		estado = invertido
 		position = game.at(position.x(), 16)
 
@@ -355,7 +352,7 @@ object puntosFinal {
 	}
 
 	object generadorPortal inherits Generador {
-	var property puntosNecesariosPortal = 30
+	var property puntosNecesariosPortal = 50
 	method puedeAparecerPortal() = cubo.puntos() > puntosNecesariosPortal
 	override method generar() {
 		if (self.puedeAparecerPortal()) {	
@@ -366,6 +363,14 @@ object puntosFinal {
 
 
 	/* 
+	commit una sola manera de llegar al nivel 2
+	if (puntos >= 100 && estado != invertido) {
+			juegoDeCubo.cambiarEscenario(fondo2)
+			self.invertirMundo()
+		}
+
+
+
 	commit aniadir fondo 
 	object juegoDeCubo {
 		var escenarioActual = self
