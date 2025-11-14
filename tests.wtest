@@ -1,0 +1,102 @@
+import objetos.*
+
+
+
+describe "group of tests for cubo" {
+
+  test "el cubo puede saltar" {
+    const posInicialY = cubo.position().y()
+    cubo.saltar()
+
+    assert.that(cubo.position().y() != posInicialY)
+  }
+
+  test "el cube sube al saltar"{
+    const posInicialY = cubo.position().y()
+    cubo.saltar()
+
+    assert.that(cubo.position().y() > posInicialY)
+  }
+
+  test "cuando llega a 100 se invierte el mundo"{
+    cubo.sumarPtos(100)
+
+    assert.that(cubo.estado() == invertido)
+  }
+
+
+}
+
+describe "group of tests for Obstaculos"{
+
+  test "el triangulo se mueve hacia la izquierda" {
+    const triangulo = new Triangulo(image = "triangulo1.png")
+    const posInicialx = triangulo.position().x()
+    
+    triangulo.desplazate()
+    
+    assert.that(triangulo.position().x() < posInicialx)
+  }
+
+  test "el bloque se mueve hacia la izquierda" {
+    const bloque = new Bloque(image = "bloque1.png")
+    const posInicialx = bloque.position().x()
+
+    bloque.desplazate()
+
+    assert.that(bloque.position().x() < posInicialx)
+  }
+
+  test "la moneda suma puntos" {
+    const moneda = new Moneda(image = "moneda1.png")
+    const puntosInicial = cubo.puntos()
+
+    moneda.teChocoElCubo()
+
+    assert.that(cubo.puntos() > puntosInicial)
+  }
+
+  test "el cubo tiene un escudo cuando choca con la estrella"{
+    const estrella = new Estrella(image = "estrella.png")
+    cubo.gastarEscudo()
+
+    estrella.teChocoElCubo()
+    
+    assert.that(cubo.tieneEscudo())
+  }
+
+  test "el portal te lleva al nivel 2"{
+    const portal = new Portal (image = "portal.png")
+    const estadoInicial = cubo.estado()
+
+    portal.teChocoElCubo()
+
+    assert.that(cubo.estado() != estadoInicial)
+
+  }
+
+}
+
+/*
+describe "testeo general"{
+
+  test "el cubo choca con el bloque si estan en la misma posicion" {
+    const bloque = new Bloque( image = "bloque1.png")
+
+    // Si el bloque ocupa la posición del cubo, significa colisión
+    assert.that(cubo.position() == bloque.position())
+  }
+
+}
+
+describe "testeo general"{
+
+  test "el cubo choca con el bloque si estan en la misma posicion" {
+    const bloque = new Bloque()
+    cubo.resetear(bloque.position()) // los pone en el mismo lugar
+
+    // Si el bloque ocupa la posición del cubo, significa colisión
+    assert.that(bloque.ocupaPos(cubo.position()))
+  }
+
+}*/

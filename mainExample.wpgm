@@ -1,18 +1,114 @@
 import wollok.game.*
+import objetos.*
 
-import example.pepita
+	program CuboGame {
+		juegoDeCubo.iniciar()
+		game.start()
+	}
+/*
+import wollok.game.
+import  objetos.Pincho
+import  objetos.cubo
+import  objetos.Bloque
 
-program PepitaGame {
-	game.title("Pepita")
-	game.height(10)
-	game.width(10)
 
-	// add assets in asset folder, for example, for the background
-  // game.boardGround("fondo2.jpg")
+program gd {
+ 	game.title("gd")
+ 	game.height(40)
+ 	game.width(60)
+m
+	game.boardGround("gd.png")
+ 	game.addVisual(cubo)
+ 	
 
-	//
+	const pincho = new Pincho()
+	const bloque = new Bloque()
+	
+	pincho.setVelocidad(1)
+	bloque.setVelocidad(1)
+	
+	game.addVisual(pincho)
+	game.addVisual(bloque)
+ 	
+	const obstaculos = [ pincho, bloque ]
 
-	game.showAttributes(pepita) //Debug
+	
 
-	game.start()
+	const spawnCubo   = game.at(2, 2)
+  	const spawnPincho = game.at(100, 2)
+  	const spawnBloque = game.at(80, 2)
+
+	keyboard.r().onPressDo{
+		cubo.resetear(spawnCubo)
+		game.addVisual(cubo)
+		pincho.moverA(spawnPincho)
+		bloque.moverA(spawnBloque)
+		obstaculos.forEach({o => o.setVelocidad(1)})
+		game.onTick(5000, "loop", self) 
+	}
+ 	
+	keyboard.space().onPressDo {cubo.iniciarSalto()}
+ 	
+	game.onTick(40, "Actualizar Objetos", {
+	cubo.actualizar()
+    obstaculos.forEach({o => o.actualizar()})
+	if (obstaculos.any({ o => o.ocupaPos(cubo.position()) })) {
+      cubo.chocar()
+	  obstaculos.forEach({o => o.setVelocidad(0)})
+    }
+	
+	if(bloque.esSuperficie(cubo.position()))
+        {
+            cubo.valido()
+        }
+        else
+        {
+            cubo.noValido()
+		}
+  })
+	
+	// loop del juego
+	game.onTick(5000, "loop", {
+	obstaculos.forEach({ o => o.setVelocidad(1) })
+	const numeroEstructura = ((1).randomUpTo(3))
+
+	if (numeroEstructura == 1) {
+		pincho.moverA(game.at(100, 2))
+		bloque.moverA(game.at(80, 2))
+	}
+	else if (numeroEstructura == 2) {
+		pincho.moverA(game.at(80, 2))
+		bloque.moverA(game.at(90, 2))
+	}
+	else {
+		pincho.moverA(game.at(80, 2))
+		bloque.moverA(game.at(110, 2))
+	}
+
+	game.onTick(5000, "loop", self) 
+})
+
+  game.start()
 }
+
+/*
+ 	game.onTick(100,"Actualizar Objetos" ,{
+ 	 	pincho.actualizar()
+ 	 	cubo.actualizar()
+ 	 	bloque.actualizar()
+		console.println("Cubo Y: " + cubo.position().y() + " | Pincho Y: " + pincho.position().y())
+		
+		if (cubo.position() == pincho.position()) {
+ 	 	 	cubo.chocar()
+ 	 	}
+
+		if(bloque.ocupaPos(cubo.position())){
+			cubo.chocar()
+		}
+ 	}) */
+
+
+
+	
+	
+	
