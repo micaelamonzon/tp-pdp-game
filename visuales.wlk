@@ -11,7 +11,7 @@ class Visual {
 }
 
 const pantallaInicial = new Visual (
-    image = "fondoInicio2.png",
+    image = "pantallaInicioT.png",
     position = game.at(0,0)
 )
 

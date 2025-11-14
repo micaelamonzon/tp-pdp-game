@@ -16,7 +16,7 @@ program gd {
  	game.title("gd")
  	game.height(40)
  	game.width(60)
-
+m
 	game.boardGround("gd.png")
  	game.addVisual(cubo)
  	

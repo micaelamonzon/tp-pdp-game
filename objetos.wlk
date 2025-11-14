@@ -19,12 +19,18 @@ import visuales.*
 	object juegoDeCubo {
 		var escenarioActual = self
 		
+		
 		method escenarioActual() = pantallaInicial
 		method iniciar() {
+			const musiquita = game.sound("musica.mp3")
 			game.width(45)
     		game.height(20)
 			game.addVisual(pantallaInicial)
 			keyboard.p().onPressDo({self.cambiarEscenario(fondoDelJuego)})
+			musiquita.shouldLoop(true)
+			//musiquita.volume(0.1)
+			game.schedule(500, {musiquita.play()})
+			keyboard.m().onPressDo({musiquita.pause()})
 		}
 		method clearGame() {
 		game.allVisuals().forEach({visual => game.removeVisual(visual)})
@@ -256,7 +262,8 @@ object puntosFinal {
 	}
 
 	override method teChocoElCubo() {
-    if (cubo.tieneEscudo()) cubo.gastarEscudo() else cubo.perder()
+		cubo.restarPtos(5)
+		game.sound("musicatriangulo.mp3").play()
 	}
 	}
 
@@ -352,7 +359,7 @@ object puntosFinal {
 	}
 
 	object generadorPortal inherits Generador {
-	var property puntosNecesariosPortal = 50
+	var property puntosNecesariosPortal = 30
 	method puedeAparecerPortal() = cubo.puntos() > puntosNecesariosPortal
 	override method generar() {
 		if (self.puedeAparecerPortal()) {	
