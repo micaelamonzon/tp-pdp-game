@@ -1,12 +1,10 @@
-
-
-# Geometry Dash
-## Integrantes del Grupo
-Lucas Fajardo (Lucard02)
-Paz Trevisani (paztre)
-Felipe Farret (Felipe343434)
-Micaela Monzon (micaelamonzon)
-Rocio Saucedo (rorosau)
+# Wollok Game 🎮
+ 
+Trabajo Práctico Integrador Grupal de la cátedra **Paradigmas de Programación** (UTN FRBA, 2025). Juego estilo **Geometry Dash** construido con **Wollok Game**, aplicando buenas prácticas de programación orientada a objetos.
+ 
+## Stack
+ 
+Wollok.
 
 # Funcionamiento del juego.
 El objetivo del juego es juntar la mayor cantidad de puntos juntando monedas y esquivando obstaculos. Está dividido en dos niveles; el primero termina una vez que el objecto cubo consume el portal y el juego completo se invierte. Cuando el objeto choca contra cualquiera de los obstaculos, el juego termina.
